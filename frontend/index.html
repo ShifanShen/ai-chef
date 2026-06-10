@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f2f2ef">
+    <title>Maki Chef | 私人 AI 主厨</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="chef-panel">
+        <div class="brand-row">
+          <div class="brand-mark">MC</div>
+          <div>
+            <strong>Maki Chef</strong>
+            <span>私人主厨</span>
+          </div>
+        </div>
+        <div class="mascot-card">
+          <img
+            src="./assets/maki-chef.png"
+            alt="Maki Chef 卡通主厨"
+            class="mascot-image"
+          >
+        </div>
+        <p class="chef-intro">
+          把现有食材和时间告诉我，我会先查找合适菜谱，再给出能落地的做法。
+        </p>
+        <div class="chef-features" aria-label="功能">
+          <div><span>01</span><p><strong>看食材</strong>上传冰箱或菜篮照片</p></div>
+          <div><span>02</span><p><strong>找菜谱</strong>结合口味和时间筛选</p></div>
+          <div><span>03</span><p><strong>教你做</strong>给出清楚的火候与步骤</p></div>
+        </div>
+        <div class="tip-card">
+          <strong>说得具体一点会更好</strong>
+          <p>人数、忌口、可用厨具和预计时间都可以直接写进消息里。</p>
+        </div>
+      </aside>
+
+      <section class="chat-panel">
+        <header class="chat-header">
+          <div>
+            <p class="chat-kicker">对话</p>
+            <h1>今天想做什么？</h1>
+          </div>
+          <div class="status-pill">
+            <span></span>
+            在线
+          </div>
+        </header>
+
+        <div id="chatMessages" class="chat-messages" aria-live="polite">
+          <article class="message assistant-message">
+            <img
+              src="./assets/maki-chef.png"
+              alt=""
+              class="message-avatar"
+            >
+            <div class="message-content">
+              <span class="message-name">Maki Chef</span>
+              <div class="bubble markdown-body">
+                你好，我是你的私人 AI 主厨。可以告诉我手边有什么食材，或者直接上传一张照片。
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="selectedPreview" class="selected-preview" hidden>
+          <img id="previewImage" alt="待上传食材预览">
+          <div>
+            <strong id="previewName"></strong>
+            <span id="previewSize"></span>
+          </div>
+          <button id="removeImageButton" class="remove-image" type="button" aria-label="移除图片">
+            ×
+          </button>
+        </div>
+
+        <form id="chatForm" class="composer">
+          <label class="upload-button" for="imageInput" title="上传食材图片">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h11A2.5 2.5 0 0 1 20 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5v-9Z"></path>
+              <path d="m7 15 3-3 2.2 2.2 1.8-1.8 3 3"></path>
+              <circle cx="15.5" cy="9" r="1.2"></circle>
+            </svg>
+            <span>食材照片</span>
+          </label>
+          <input
+            id="imageInput"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            hidden
+          >
+          <textarea
+            id="messageInput"
+            rows="1"
+            maxlength="20000"
+            placeholder="例如：这些食材能做什么 20 分钟晚餐？"
+            aria-label="给 AI 主厨发送消息"
+          ></textarea>
+          <button id="sendButton" class="send-button" type="submit">
+            <span>发送</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m5 12 14-7-4 14-3-5-7-2Z"></path>
+              <path d="m12 14 7-9"></path>
+            </svg>
+          </button>
+        </form>
+        <p id="composerHint" class="composer-hint">
+          JPEG、PNG、WebP，单张不超过 10MB · Enter 发送 · Shift + Enter 换行
+        </p>
+      </section>
+    </main>
+
+    <script src="./markdown.js" defer></script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

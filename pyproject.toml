@@ -1,0 +1,18 @@
+[project]
+name = "ai-chef"
+version = "0.1.0"
+description = "Private AI Chef web app powered by a LangChain Agent"
+requires-python = ">=3.13"
+dependencies = [
+    "fastapi>=0.115.0",
+    "ipykernel>=7.2.0",
+    "langchain>=1.3.6",
+    "langchain-openai>=1.3.0",
+    "langchain-tavily>=0.2.18",
+    "langgraph>=1.2.4",
+    "langgraph-checkpoint-sqlite>=3.1.0",
+    "notebook>=7.5.7",
+    "oss2>=2.19.1",
+    "python-dotenv>=1.1.0",
+    "uvicorn[standard]>=0.34.0",
+]
