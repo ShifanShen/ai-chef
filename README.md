@@ -1,7 +1,7 @@
 # 私人 AI 主厨
 
 这是一个基于现有 LangChain Agent demo 封装的单页 Web 应用。用户可以输入饮食需求，也可以将食材图片通过浏览器直传到阿里云 OSS；后端会为私有图片生成临时访问地址，再交给现有 Agent 识别食材、使用 Tavily 搜索菜谱并生成推荐。
-
+![maki-chef.png](frontend/assets/maki-chef.png)
 ## 项目结构
 
 ```text
